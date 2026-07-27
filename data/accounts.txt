@@ -1,0 +1,4 @@
+# AccountNumber|CardNumber|Holder|PIN|Balance|Type|IsLocked|FailedAttempts|DailyWithdrawn|DailyLimit|TotalDeposits|TotalWithdrawals|HighestDeposit|HighestWithdrawal
+ACC100101|1234-5678-9012-3456|Alex Morgan|1234|52500.0|Savings Account|false|0|5000.0|20000.0|15000.0|8000.0|10000.0|3000.0
+ACC100102|9876-5432-1098-7654|Sarah Jenkins|5678|110300.0|Current Account|false|0|0.0|20000.0|28000.0|0.0|25000.0|0.0
+ACC100103|5555-4444-3333-2222|David Miller|9999|17000.0|Savings Account|false|0|0.0|20000.0|5000.0|0.0|5000.0|0.0

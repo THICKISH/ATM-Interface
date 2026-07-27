@@ -1,0 +1,2 @@
+# ATM_ID|Location|AvailableCash
+ATM-NX-9042|Nexus Central Plaza Terminal|502000.0

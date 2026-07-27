@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Digital Banking ATM | Premium Interactive Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="atm-container">
+        <!-- Physical Kiosk Outer Frame -->
+        <div class="atm-kiosk">
+            <!-- Top Branding Banner -->
+            <div class="kiosk-header">
+                <div class="brand-logo">
+                    <span class="logo-icon">🏦</span>
+                    <div class="brand-text">
+                        <span class="brand-name">NEXUS BANKING</span>
+                        <span class="brand-tagline">DIGITAL ATM TERMINAL #NX-9042</span>
+                    </div>
+                </div>
+                <div class="status-lights">
+                    <span class="light online" title="ATM Network Online"></span>
+                    <span class="light encrypted" title="256-bit Encrypted"></span>
+                    <span class="light cash-ready" title="Cash Vault Ready"></span>
+                </div>
+            </div>
+
+            <!-- ATM Screen Monitor -->
+            <div class="atm-monitor">
+                <div class="screen-glare"></div>
+                <div id="screen-content" class="screen-content">
+                    <!-- Screen rendered dynamically by app.js -->
+                </div>
+            </div>
+
+            <!-- Hardware Interaction Panel -->
+            <div class="hardware-panel">
+                <!-- Left Slot: Card Slot -->
+                <div class="slot-container card-slot-container">
+                    <label>💳 INSERT CARD / TAP NFC</label>
+                    <div class="slot card-slot" id="card-slot" onclick="openCardSelectionModal()">
+                        <div class="slot-light" id="card-slot-light"></div>
+                        <div class="slot-opening"></div>
+                        <div class="card-inserted-indicator" id="card-indicator">
+                            <span class="inserted-chip">💳</span>
+                            <span id="inserted-card-name">CARD INSERTED</span>
+                        </div>
+                    </div>
+                    <button class="hardware-btn eject-btn" onclick="ejectCard()">EJECT CARD</button>
+                </div>
+
+                <!-- Center: Pin Keypad -->
+                <div class="keypad-container">
+                    <div class="keypad-label">🔒 ENCRYPTED KEYPAD</div>
+                    <div class="keypad-grid">
+                        <button class="key-btn" onclick="pressKey('1')">1</button>
+                        <button class="key-btn" onclick="pressKey('2')">2</button>
+                        <button class="key-btn" onclick="pressKey('3')">3</button>
+                        <button class="key-btn action-btn cancel-btn" onclick="pressKey('CANCEL')">CANCEL</button>
+                        
+                        <button class="key-btn" onclick="pressKey('4')">4</button>
+                        <button class="key-btn" onclick="pressKey('5')">5</button>
+                        <button class="key-btn" onclick="pressKey('6')">6</button>
+                        <button class="key-btn action-btn clear-btn" onclick="pressKey('CLEAR')">CLEAR</button>
+
+                        <button class="key-btn" onclick="pressKey('7')">7</button>
+                        <button class="key-btn" onclick="pressKey('8')">8</button>
+                        <button class="key-btn" onclick="pressKey('9')">9</button>
+                        <button class="key-btn action-btn enter-btn" onclick="pressKey('ENTER')">ENTER</button>
+
+                        <button class="key-btn disabled-btn">*</button>
+                        <button class="key-btn" onclick="pressKey('0')">0</button>
+                        <button class="key-btn disabled-btn">#</button>
+                        <button class="key-btn audio-btn" id="audio-toggle" onclick="toggleAudio()">🔊 SOUND</button>
+                    </div>
+                </div>
+
+                <!-- Right Slots: Cash Slot & Receipt Printer -->
+                <div class="slot-container right-hardware-container">
+                    <div class="hardware-group">
+                        <label>💵 CASH DISPENSER SLOT</label>
+                        <div class="slot cash-slot" id="cash-slot">
+                            <div class="slot-light" id="cash-slot-light"></div>
+                            <div class="slot-opening">
+                                <div class="dispensing-cash" id="dispensing-cash">💵 💵 💵</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hardware-group">
+                        <label>🧾 RECEIPT PRINTER</label>
+                        <div class="slot receipt-slot" id="receipt-slot">
+                            <div class="slot-light" id="receipt-slot-light"></div>
+                            <div class="slot-opening">
+                                <div class="printed-receipt-preview" id="printed-receipt-preview" onclick="viewReceiptModal()">
+                                    🧾 RECEIPT READY
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kiosk Footer Info -->
+            <div class="kiosk-footer">
+                <span>NEXUS ATM OS v4.2.0 • 24/7 SUPPORT: 1800-NEXUS-BANK</span>
+                <span>SECURITY LEVEL: ISO/IEC 27001 COMPLIANT</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card Selection Modal -->
+    <div class="modal-overlay" id="card-modal">
+        <div class="modal-card">
+            <h3>💳 Select ATM Card for Testing</h3>
+            <p>Choose an account card to insert into the ATM terminal:</p>
+            <div class="card-selection-list">
+                <div class="demo-card-item" onclick="selectCard('1234-5678-9012-3456', '1234')">
+                    <div class="chip"></div>
+                    <div class="card-details">
+                        <span class="holder-name">Alex Morgan</span>
+                        <span class="card-num">1234-5678-9012-3456</span>
+                        <span class="card-meta">Savings Account • PIN: <strong>1234</strong> • Balance: ₹45,500</span>
+                    </div>
+                    <button class="select-card-btn">INSERT CARD ➔</button>
+                </div>
+
+                <div class="demo-card-item" onclick="selectCard('9876-5432-1098-7654', '5678')">
+                    <div class="chip"></div>
+                    <div class="card-details">
+                        <span class="holder-name">Sarah Jenkins</span>
+                        <span class="card-num">9876-5432-1098-7654</span>
+                        <span class="card-meta">Current Account • PIN: <strong>5678</strong> • Balance: ₹82,300</span>
+                    </div>
+                    <button class="select-card-btn">INSERT CARD ➔</button>
+                </div>
+
+                <div class="demo-card-item" onclick="selectCard('5555-4444-3333-2222', '9999')">
+                    <div class="chip"></div>
+                    <div class="card-details">
+                        <span class="holder-name">David Miller</span>
+                        <span class="card-num">5555-4444-3333-2222</span>
+                        <span class="card-meta">Savings Account • PIN: <strong>9999</strong> • Balance: ₹12,000</span>
+                    </div>
+                    <button class="select-card-btn">INSERT CARD ➔</button>
+                </div>
+            </div>
+            <div class="custom-card-input">
+                <h4>Or Enter Custom Card / Account Number:</h4>
+                <div class="input-row">
+                    <input type="text" id="custom-card-input" placeholder="e.g. 1234567890123456 or ACC100101">
+                    <button onclick="selectCustomCard()">Insert Custom Card</button>
+                </div>
+            </div>
+            <button class="close-modal-btn" onclick="closeModal('card-modal')">Close</button>
+        </div>
+    </div>
+
+    <!-- Receipt Modal -->
+    <div class="modal-overlay" id="receipt-modal">
+        <div class="modal-card receipt-modal-card">
+            <div class="receipt-paper" id="receipt-content">
+                <!-- Receipt content rendered dynamically -->
+            </div>
+            <div class="receipt-actions">
+                <button class="action-btn print-btn" onclick="window.print()">🖨️ Print Receipt</button>
+                <button class="action-btn close-btn" onclick="closeModal('receipt-modal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

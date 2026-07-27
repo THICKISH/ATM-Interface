@@ -1,0 +1,630 @@
+/* ==========================================================================
+   NEXUS DIGITAL BANKING ATM - STYLESHEET
+   ========================================================================== */
+
+:root {
+    --bg-dark: #0a0c10;
+    --kiosk-body: #161b22;
+    --kiosk-border: #30363d;
+    --monitor-bg: #030712;
+    --neon-cyan: #00f0ff;
+    --neon-green: #00ff88;
+    --neon-yellow: #ffb700;
+    --neon-red: #ff3366;
+    --neon-magenta: #e056fd;
+    --text-white: #f0f6fc;
+    --text-dim: #8b949e;
+    --metallic-grad: linear-gradient(145deg, #1c2128 0%, #0d1117 100%);
+    --screen-border: 4px solid #21262d;
+    --font-code: 'Fira Code', monospace;
+    --font-ui: 'Outfit', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    background-image: 
+        radial-gradient(circle at 50% 20%, rgba(0, 240, 255, 0.08) 0%, transparent 60%),
+        linear-gradient(180deg, #0d1117 0%, #05070a 100%);
+    color: var(--text-white);
+    font-family: var(--font-ui);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.atm-container {
+    width: 100%;
+    max-width: 1100px;
+}
+
+/* --- Kiosk Outer Frame --- */
+
+.atm-kiosk {
+    background: var(--metallic-grad);
+    border: 3px solid var(--kiosk-border);
+    border-radius: 24px;
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.8),
+        inset 0 1px 1px rgba(255, 255, 255, 0.1),
+        0 0 40px rgba(0, 240, 255, 0.15);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.kiosk-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 16px;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    font-size: 2.2rem;
+    filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.5));
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-name {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #00f0ff, #00ff88);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.brand-tagline {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+}
+
+.status-lights {
+    display: flex;
+    gap: 10px;
+}
+
+.light {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    box-shadow: 0 0 8px currentColor;
+}
+
+.light.online { background-color: var(--neon-green); color: var(--neon-green); }
+.light.encrypted { background-color: var(--neon-cyan); color: var(--neon-cyan); }
+.light.cash-ready { background-color: var(--neon-yellow); color: var(--neon-yellow); }
+
+/* --- ATM Monitor Screen --- */
+
+.atm-monitor {
+    background-color: var(--monitor-bg);
+    border: 4px solid #21262d;
+    border-radius: 16px;
+    box-shadow: 
+        inset 0 0 30px rgba(0, 0, 0, 0.9),
+        0 0 20px rgba(0, 240, 255, 0.2);
+    min-height: 440px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.screen-glare {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 10;
+}
+
+.screen-content {
+    padding: 24px;
+    font-family: var(--font-code);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+}
+
+/* --- Terminal Visual Components --- */
+
+.ascii-banner {
+    color: var(--neon-cyan);
+    font-size: 0.7rem;
+    line-height: 1.2;
+    white-space: pre;
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.5);
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.terminal-title {
+    color: var(--neon-yellow);
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    border-bottom: 1px dashed rgba(255, 183, 0, 0.3);
+    padding-bottom: 8px;
+}
+
+.customer-info-bar {
+    background: rgba(0, 240, 255, 0.08);
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    border-radius: 8px;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+}
+
+.customer-info-bar .name { color: var(--neon-yellow); font-weight: 600; }
+.customer-info-bar .acc { color: var(--neon-cyan); }
+.customer-info-bar .bal { color: var(--neon-green); font-weight: 700; }
+
+.tip-box {
+    background: rgba(255, 183, 0, 0.1);
+    border-left: 4px solid var(--neon-yellow);
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    color: #ffe699;
+    margin-bottom: 16px;
+    border-radius: 4px;
+}
+
+/* Menu Grid */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.menu-btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    padding: 14px 16px;
+    color: var(--text-white);
+    font-family: var(--font-code);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+}
+
+.menu-btn:hover {
+    background: rgba(0, 240, 255, 0.15);
+    border-color: var(--neon-cyan);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 240, 255, 0.2);
+}
+
+.menu-btn:active {
+    transform: translateY(0);
+}
+
+.menu-btn .icon {
+    font-size: 1.2rem;
+}
+
+.menu-btn.logout-btn {
+    border-color: var(--neon-yellow);
+    color: var(--neon-yellow);
+}
+
+.menu-btn.exit-btn {
+    border-color: var(--neon-red);
+    color: var(--neon-red);
+}
+
+/* Input Display Box */
+.pin-display-box, .amount-display-box {
+    background: #000;
+    border: 2px solid var(--neon-cyan);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    font-size: 1.8rem;
+    letter-spacing: 8px;
+    color: var(--neon-green);
+    margin: 20px 0;
+    box-shadow: inset 0 0 10px rgba(0, 255, 136, 0.3);
+}
+
+/* Progress bar inside screen */
+.progress-container {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.progress-label {
+    color: var(--neon-cyan);
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.progress-bar-outer {
+    width: 100%;
+    height: 20px;
+    background: #111;
+    border: 1px solid var(--neon-cyan);
+    border-radius: 10px;
+    overflow: hidden;
+    padding: 2px;
+}
+
+.progress-bar-inner {
+    height: 100%;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green));
+    width: 0%;
+    border-radius: 8px;
+    transition: width 0.3s ease;
+}
+
+/* --- Hardware Panel (Keypad & Slots) --- */
+
+.hardware-panel {
+    display: grid;
+    grid-template-columns: 1.2fr 2fr 1.5fr;
+    gap: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid var(--kiosk-border);
+}
+
+.slot-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.slot-container label, .hardware-group label, .keypad-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+}
+
+.slot {
+    background: #080a0e;
+    border: 2px solid #21262d;
+    border-radius: 10px;
+    height: 70px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: inset 0 4px 10px rgba(0,0,0,0.8);
+}
+
+.slot-light {
+    position: absolute;
+    top: 4px;
+    width: 40px;
+    height: 4px;
+    background: var(--neon-cyan);
+    box-shadow: 0 0 10px var(--neon-cyan);
+    border-radius: 2px;
+}
+
+.slot-opening {
+    width: 85%;
+    height: 12px;
+    background: #000;
+    border-radius: 6px;
+    border: 1px solid #30363d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.card-inserted-indicator {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: var(--neon-green);
+}
+
+.card-inserted-indicator.active {
+    display: flex;
+}
+
+.hardware-btn {
+    background: #21262d;
+    border: 1px solid #30363d;
+    color: var(--text-white);
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.hardware-btn:hover {
+    background: #30363d;
+    border-color: var(--neon-cyan);
+}
+
+/* Keypad Grid */
+.keypad-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.key-btn {
+    background: linear-gradient(180deg, #2d333b 0%, #1c2128 100%);
+    border: 1px solid #444c56;
+    border-radius: 8px;
+    color: var(--text-white);
+    font-family: var(--font-code);
+    font-size: 1.1rem;
+    font-weight: 700;
+    height: 44px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #0d1117;
+    transition: all 0.1s ease;
+}
+
+.key-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #0d1117;
+}
+
+.key-btn.action-btn {
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+.key-btn.cancel-btn { background: linear-gradient(180deg, #da3633 0%, #b62324 100%); border-color: #f85149; }
+.key-btn.clear-btn { background: linear-gradient(180deg, #d29922 0%, #9e6a03 100%); border-color: #f2cc60; }
+.key-btn.enter-btn { background: linear-gradient(180deg, #238636 0%, #196c2e 100%); border-color: #3fb950; }
+.key-btn.audio-btn { background: #21262d; font-size: 0.7rem; }
+.key-btn.disabled-btn { opacity: 0.4; cursor: not-allowed; }
+
+/* Cash & Receipt Slot */
+.hardware-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dispensing-cash {
+    display: none;
+    font-size: 1.2rem;
+    animation: cashPulse 0.5s infinite alternate;
+}
+
+.dispensing-cash.active {
+    display: block;
+}
+
+@keyframes cashPulse {
+    0% { transform: scale(0.9); }
+    100% { transform: scale(1.1); }
+}
+
+.printed-receipt-preview {
+    display: none;
+    font-size: 0.75rem;
+    color: var(--neon-yellow);
+    background: rgba(255, 183, 0, 0.2);
+    padding: 2px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.printed-receipt-preview.active {
+    display: block;
+}
+
+/* --- Kiosk Footer --- */
+.kiosk-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 12px;
+}
+
+/* --- Modals --- */
+
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(6px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    padding: 20px;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-card {
+    background: #161b22;
+    border: 2px solid var(--neon-cyan);
+    border-radius: 16px;
+    padding: 24px;
+    max-width: 550px;
+    width: 100%;
+    box-shadow: 0 0 40px rgba(0, 240, 255, 0.3);
+}
+
+.modal-card h3 {
+    color: var(--neon-yellow);
+    margin-bottom: 8px;
+}
+
+.modal-card p {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+}
+
+.card-selection-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.demo-card-item {
+    background: linear-gradient(135deg, #1f242d 0%, #0d1117 100%);
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.demo-card-item:hover {
+    border-color: var(--neon-cyan);
+    transform: scale(1.02);
+}
+
+.demo-card-item .chip {
+    width: 32px;
+    height: 24px;
+    background: #d29922;
+    border-radius: 4px;
+}
+
+.card-details {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.holder-name { font-weight: 700; color: var(--neon-cyan); }
+.card-num { font-family: var(--font-code); font-size: 0.85rem; color: var(--text-white); }
+.card-meta { font-size: 0.75rem; color: var(--text-dim); margin-top: 2px; }
+
+.select-card-btn {
+    background: var(--neon-cyan);
+    color: #000;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.custom-card-input {
+    border-top: 1px solid #30363d;
+    padding-top: 16px;
+    margin-bottom: 16px;
+}
+
+.custom-card-input h4 {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+}
+
+.input-row {
+    display: flex;
+    gap: 8px;
+}
+
+.input-row input {
+    flex: 1;
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: #fff;
+    font-family: var(--font-code);
+}
+
+.input-row button, .close-modal-btn {
+    background: #21262d;
+    border: 1px solid #30363d;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Receipt Modal Paper */
+.receipt-paper {
+    background: #fff;
+    color: #000;
+    font-family: var(--font-code);
+    padding: 20px;
+    border-radius: 4px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    font-size: 0.85rem;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.receipt-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.receipt-actions .print-btn {
+    background: var(--neon-green);
+    color: #000;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
